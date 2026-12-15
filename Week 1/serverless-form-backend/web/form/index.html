@@ -1,12 +1,156 @@
 ﻿<!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <title>Serverless Form - Week 1</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Serverless Contact Form with Anti-Spam</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+    body {
+      background: #f3f6fa;
+      margin: 0;
+      padding: 40px 16px;
+      display: flex;
+      justify-content: center;
+    }
+    .card {
+      background: #ffffff;
+      max-width: 520px;
+      width: 100%;
+      padding: 28px 32px;
+      border-radius: 10px;
+      box-shadow: 0 4px 18px rgba(15, 61, 122, 0.08);
+      border-top: 4px solid #0f3d7a;
+    }
+    h2 { margin-top: 0; color: #0f3d7a; font-size: 22px; }
+    p.sub { color: #4b5563; font-size: 13.5px; margin-bottom: 20px; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; color: #1f2937; font-size: 14px; }
+    input, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    input:focus, textarea:focus { outline: none; border-color: #0f3d7a; }
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+      opacity: 0;
+      height: 0;
+      overflow: hidden;
+    }
+    button {
+      width: 100%;
+      background: #0f3d7a;
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #1e56a0; }
+    button:disabled { background: #94a3b8; cursor: not-allowed; }
+    .alert {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 6px;
+      font-size: 14px;
+      display: none;
+      line-height: 1.45;
+    }
+    .alert.success { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .alert.error { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .meta { margin-top: 18px; font-size: 12px; color: #6b7280; text-align: center; }
+  </style>
 </head>
 <body>
-  <h1>Serverless Form Backend with Anti-Spam</h1>
-  <p>Sinh viên thực hiện: Huỳnh Triệu Phú - MSSV: 24110046</p>
-  <p>Trạng thái hạ tầng Tuần 1: S3 Static Hosting hoạt động thành công!</p>
+  <div class="card">
+    <h2>Liên hệ & Gửi phản hồi</h2>
+    <p class="sub">Hệ thống Serverless Form tích hợp chống Spam đa lớp (API Gateway + Lambda + DynamoDB + SNS)</p>
+
+    <form id="contactForm">
+      <label for="name">Họ và tên *</label>
+      <input type="text" id="name" name="name" placeholder="Ví dụ: Nguyễn Văn An (dùng dữ liệu giả)" required />
+
+      <label for="email">Địa chỉ Email *</label>
+      <input type="email" id="email" name="email" placeholder="example@domain.com" required />
+
+      <label for="message">Nội dung phản hồi *</label>
+      <textarea id="message" name="message" rows="4" placeholder="Nhập nội dung cần trao đổi (tối thiểu 5 ký tự)..." required></textarea>
+
+      <div class="hp-field" aria-hidden="true">
+        <label for="website_hp">Website (Để trống trường này)</label>
+        <input type="text" id="website_hp" name="website_hp" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <button type="submit" id="submitBtn">Gửi phản hồi</button>
+    </form>
+
+    <div id="resultBox" class="alert"></div>
+
+    <div class="meta">
+      SV thực hiện: Huỳnh Triệu Phú (MSSV: 24110046) | AWS Region: us-east-1
+    </div>
+  </div>
+
+  <script>
+    const API_URL = "https://34aezojqp3.execute-api.us-east-1.amazonaws.com/prod/submit";
+    const API_KEY = "QvUaToNZOu8GJpihWWbVyrZEznrd7MM9DHJJrFkc";
+    const formLoadedAt = Math.floor(Date.now() / 1000);
+
+    const form = document.getElementById("contactForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const resultBox = document.getElementById("resultBox");
+
+    form.addEventListener("submit", async function(e) {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Đang xử lý...";
+      resultBox.style.display = "none";
+
+      const payload = {
+        formId: "contact-week2",
+        name: document.getElementById("name").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        message: document.getElementById("message").value.trim(),
+        website_hp: document.getElementById("website_hp").value,
+        formLoadedAt: formLoadedAt
+      };
+
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-api-key": API_KEY
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+        resultBox.style.display = "block";
+
+        if (res.ok) {
+          resultBox.className = "alert success";
+          resultBox.innerHTML = "<strong>Thành công!</strong> " + data.message + "<br/>Mã phản hồi: <code>" + data.submissionId + "</code>";
+          form.reset();
+        } else {
+          resultBox.className = "alert error";
+          resultBox.innerHTML = "<strong>Bị từ chối (HTTP " + res.status + "):</strong> " + data.message + "<br/>Lý do chặn: <code>" + (data.reason || "N/A") + "</code> (Điểm nghi ngờ: " + (data.score ?? "-") + ")";
+        }
+      } catch (err) {
+        resultBox.style.display = "block";
+        resultBox.className = "alert error";
+        resultBox.textContent = "Lỗi kết nối tới API Gateway: " + err.message;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Gửi phản hồi";
+      }
+    });
+  </script>
 </body>
 </html>
