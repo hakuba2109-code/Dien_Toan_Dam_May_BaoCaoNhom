@@ -1,0 +1,20 @@
+Tiêu đề: [Serverless Form] Liên hệ mới từ Test User 5 (rate-limit-test-week3)
+Người gửi: AWS Notifications <no-reply@sns.amazonaws.com>
+Thời gian: 21:12 21/12/2026 (UTC+7) | 2026-12-21T14:12:14Z (UTC)
+
+Nội dung:
+Bạn nhận được một phản hồi hợp lệ mới từ hệ thống Serverless Form:
+
+- Form ID: rate-limit-test-week3
+- Mã phản hồi: b79952c7
+- Thời gian (UTC): 2026-12-21T14:12:14Z
+- Họ tên: Test User 5
+- Email: test5@example.com
+- Nội dung:
+Kiem thu rate limit lan 5
+
+--
+If you wish to stop receiving notifications from this topic, please click or visit the link below to unsubscribe:
+https://sns.us-east-1.amazonaws.com/unsubscribe-v2.html?SubscriptionArn=arn:aws:sns:us-east-1:851725506606:FormNotificationTopic:18d1df3a-1a85-49b2-aab6-294fb846f7bf&Endpoint=24110046@student.hcmute.edu.vn
+
+Please do not reply directly to this email. If you have any questions or comments regarding this email, please contact us at https://aws.amazon.com/support

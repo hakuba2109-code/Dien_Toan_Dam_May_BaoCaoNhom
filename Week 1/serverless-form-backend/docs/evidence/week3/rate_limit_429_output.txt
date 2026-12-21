@@ -1,0 +1,9 @@
+﻿=== KIEM THU RATE LIMIT (HTTP 429) - 2026-12-21 21:12:11 ===
+Endpoint: POST https://34aezojqp3.execute-api.us-east-1.amazonaws.com/prod/submit
+
+Request 1 -> HTTP 200 | {"status": "accepted", "submissionId": "22d9659c", "message": "Gá»­i biá»u máº«u thÃ nh cÃ´ng!"}
+Request 2 -> HTTP 200 | {"status": "accepted", "submissionId": "e116ca78", "message": "Gá»­i biá»u máº«u thÃ nh cÃ´ng!"}
+Request 3 -> HTTP 200 | {"status": "accepted", "submissionId": "58e5054c", "message": "Gá»­i biá»u máº«u thÃ nh cÃ´ng!"}
+Request 4 -> HTTP 200 | {"status": "accepted", "submissionId": "57276fcd", "message": "Gá»­i biá»u máº«u thÃ nh cÃ´ng!"}
+Request 5 -> HTTP 200 | {"status": "accepted", "submissionId": "b79952c7", "message": "Gá»­i biá»u máº«u thÃ nh cÃ´ng!"}
+Request 6 -> HTTP 429 | {"status": "blocked", "reason": "rate_limit(count=6)", "score": 100, "submissionId": "4ec6583f", "message": "Yêu cầu bị từ chối bởi bộ lọc chống spam."}
