@@ -9,13 +9,13 @@
 
 ## 1. Bảng công việc & Link Commit (Worklog cá nhân)
 
-| Mã CV | Nội dung công việc | Thời gian (giờ) | Link Commit | Trạng thái |
-| :--- | :--- | :---: | :--- | :---: |
-| **CV1** | Xây dựng `lambda/admin/lambda_function.py` (liệt kê, lọc `all`/`valid`/`spam`, xuất CSV) và unit test `tests/test_lambda_admin.py` | 2.0 | [`32b936e`](https://github.com/hakuba2109-code/Dien_Toan_Dam_May_BaoCaoNhom/commit/32b936e) | Hoàn thành |
-| **CV2** | Triển khai `FormAdminFunction`, cấu hình API Gateway `/admin/submissions` & `/admin/export` bảo vệ bằng `FormAdminKey` + `FormAdminUsagePlan`, xây dựng và deploy S3 Admin Dashboard (`web/admin/index.html`) | 2.5 | [`64d4eb7`](https://github.com/hakuba2109-code/Dien_Toan_Dam_May_BaoCaoNhom/commit/64d4eb7) | Hoàn thành |
-| **CV3** | Tạo CloudWatch Alarm `ServerlessForm-SubmitErrors-Alarm` gửi về `FormNotificationTopic`, kiểm thử và lưu log text thực tế `rate_limit_429_output.txt` (HTTP 200 -> 429) và `sns_email_sample.txt` | 2.0 | [`f5d7bd5`](https://github.com/hakuba2109-code/Dien_Toan_Dam_May_BaoCaoNhom/commit/f5d7bd5) | Hoàn thành |
-| **CV4** | Viết script tự động đóng gói `scripts/package_lambdas.ps1`, tổng hợp báo cáo Tuần 3, khai báo AI và lập kế hoạch Tuần 4 | 1.0 | *(commit hiện tại)* | Hoàn thành |
-| **Tổng** | | **7.5 giờ** | | |
+| Mã CV    | Nội dung công việc                                                                                                                                                                                            | Thời gian (giờ) | Link Commit                                                                                 | Trạng thái |
+| :------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :-------------: | :------------------------------------------------------------------------------------------ | :--------: |
+| **CV1**  | Xây dựng `lambda/admin/lambda_function.py` (liệt kê, lọc `all`/`valid`/`spam`, xuất CSV) và unit test `tests/test_lambda_admin.py`                                                                            |       2.0       | [`32b936e`](https://github.com/hakuba2109-code/Dien_Toan_Dam_May_BaoCaoNhom/commit/32b936e) | Hoàn thành |
+| **CV2**  | Triển khai `FormAdminFunction`, cấu hình API Gateway `/admin/submissions` & `/admin/export` bảo vệ bằng `FormAdminKey` + `FormAdminUsagePlan`, xây dựng và deploy S3 Admin Dashboard (`web/admin/index.html`) |       2.5       | [`64d4eb7`](https://github.com/hakuba2109-code/Dien_Toan_Dam_May_BaoCaoNhom/commit/64d4eb7) | Hoàn thành |
+| **CV3**  | Tạo CloudWatch Alarm `ServerlessForm-SubmitErrors-Alarm` gửi về `FormNotificationTopic`, kiểm thử và lưu log text thực tế `rate_limit_429_output.txt` (HTTP 200 -> 429) và `sns_email_sample.txt`             |       2.0       | [`f5d7bd5`](https://github.com/hakuba2109-code/Dien_Toan_Dam_May_BaoCaoNhom/commit/f5d7bd5) | Hoàn thành |
+| **CV4**  | Viết script tự động đóng gói `scripts/package_lambdas.ps1`, tổng hợp báo cáo Tuần 3, khai báo AI và lập kế hoạch Tuần 4                                                                                       |       1.0       | [`1269663`](https://github.com/hakuba2109-code/Dien_Toan_Dam_May_BaoCaoNhom/commit/1269663) | Hoàn thành |
+| **Tổng** |                                                                                                                                                                                                               |   **7.5 giờ**   |                                                                                             |            |
 
 ---
 
