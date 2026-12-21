@@ -1,0 +1,411 @@
+﻿<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard - Serverless Form Anti-Spam</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, sans-serif;
+      }
+      body {
+        background: #f3f6fa;
+        margin: 0;
+        padding: 24px 16px;
+        color: #1f2937;
+      }
+      .container {
+        max-width: 1120px;
+        margin: 0 auto;
+      }
+      .header {
+        background: #0f3d7a;
+        color: #fff;
+        padding: 18px 24px;
+        border-radius: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+      .header h2 {
+        margin: 0;
+        font-size: 20px;
+      }
+      .header .meta {
+        font-size: 12.5px;
+        opacity: 0.9;
+      }
+      .card {
+        background: #fff;
+        border-radius: 10px;
+        padding: 18px 20px;
+        box-shadow: 0 3px 12px rgba(15, 61, 122, 0.06);
+        margin-bottom: 16px;
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: flex-end;
+      }
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .field label {
+        font-size: 12.5px;
+        font-weight: 600;
+        color: #374151;
+      }
+      input,
+      select {
+        padding: 8px 10px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        font-size: 13.5px;
+      }
+      input[type="password"] {
+        min-width: 280px;
+      }
+      button {
+        padding: 9px 14px;
+        border: none;
+        border-radius: 6px;
+        font-size: 13.5px;
+        font-weight: 600;
+        cursor: pointer;
+        color: #fff;
+        background: #0f3d7a;
+      }
+      button:hover {
+        background: #1e56a0;
+      }
+      button.btn-export {
+        background: #15803d;
+      }
+      button.btn-export:hover {
+        background: #166534;
+      }
+      button:disabled {
+        background: #94a3b8;
+        cursor: not-allowed;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-bottom: 16px;
+      }
+      .stat-box {
+        background: #fff;
+        border-radius: 10px;
+        padding: 14px 18px;
+        box-shadow: 0 2px 8px rgba(15, 61, 122, 0.05);
+        border-left: 4px solid #0f3d7a;
+      }
+      .stat-box.valid {
+        border-left-color: #16a34a;
+      }
+      .stat-box.spam {
+        border-left-color: #dc2626;
+      }
+      .stat-box .num {
+        font-size: 24px;
+        font-weight: 700;
+        color: #0f3d7a;
+      }
+      .stat-box.valid .num {
+        color: #16a34a;
+      }
+      .stat-box.spam .num {
+        color: #dc2626;
+      }
+      .stat-box .lbl {
+        font-size: 13px;
+        color: #6b7280;
+      }
+      .table-wrap {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+      th,
+      td {
+        padding: 10px 8px;
+        border-bottom: 1px solid #e5e7eb;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: #f8fafc;
+        color: #0f3d7a;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .badge {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 11.5px;
+        font-weight: 600;
+      }
+      .badge.valid {
+        background: #dcfce7;
+        color: #166534;
+      }
+      .badge.spam {
+        background: #fee2e2;
+        color: #991b1b;
+      }
+      .msg {
+        font-size: 13px;
+        margin-top: 10px;
+        color: #b91c1c;
+      }
+      .msg.ok {
+        color: #15803d;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div>
+          <h2>Trang Quản Trị — Serverless Form Anti-Spam</h2>
+          <div class="meta">
+            SV thực hiện: Huỳnh Triệu Phú (MSSV: 24110046) | AWS Region:
+            us-east-1
+          </div>
+        </div>
+        <div class="meta">API: <code>ServerlessFormAPI (34aezojqp3)</code></div>
+      </div>
+
+      <div class="card">
+        <div class="controls">
+          <div class="field">
+            <label for="apiKey">Admin API Key (x-api-key)</label>
+            <input
+              type="password"
+              id="apiKey"
+              placeholder="Dán FormAdminKey vào đây..."
+            />
+          </div>
+          <div class="field">
+            <label for="statusFilter">Lọc trạng thái</label>
+            <select id="statusFilter">
+              <option value="all">Tất cả (all)</option>
+              <option value="valid">Hợp lệ (valid)</option>
+              <option value="spam">Spam (blocked)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="formIdFilter">Form ID (tùy chọn)</label>
+            <input
+              type="text"
+              id="formIdFilter"
+              placeholder="Ví dụ: contact-week2"
+            />
+          </div>
+          <button id="btnLoad" onclick="loadSubmissions()">Tải dữ liệu</button>
+          <button id="btnExport" class="btn-export" onclick="exportCsv()">
+            Xuất file CSV
+          </button>
+        </div>
+        <div id="statusMsg" class="msg"></div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-box">
+          <div class="num" id="statTotal">0</div>
+          <div class="lbl">Tổng số phản hồi</div>
+        </div>
+        <div class="stat-box valid">
+          <div class="num" id="statValid">0</div>
+          <div class="lbl">Hợp lệ (valid)</div>
+        </div>
+        <div class="stat-box spam">
+          <div class="num" id="statSpam">0</div>
+          <div class="lbl">Đã chặn (spam)</div>
+        </div>
+      </div>
+
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Thời gian (UTC)</th>
+              <th>Form ID</th>
+              <th>Họ tên</th>
+              <th>Email</th>
+              <th>Nội dung</th>
+              <th>Trạng thái</th>
+              <th>Lý do</th>
+              <th>Điểm</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <tr>
+              <td colspan="8" style="text-align: center; color: #6b7280">
+                Nhập Admin API Key và bấm "Tải dữ liệu" để xem danh sách.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <script>
+      const BASE_API =
+        "https://34aezojqp3.execute-api.us-east-1.amazonaws.com/prod/admin";
+
+      function escapeHtml(str) {
+        if (str === null || str === undefined) return "";
+        const div = document.createElement("div");
+        div.textContent = String(str);
+        return div.innerHTML;
+      }
+
+      function getQueryParams() {
+        const status = document.getElementById("statusFilter").value;
+        const formId = document.getElementById("formIdFilter").value.trim();
+        const params = new URLSearchParams();
+        if (status) params.set("status", status);
+        if (formId) params.set("formId", formId);
+        return params.toString();
+      }
+
+      async function loadSubmissions() {
+        const apiKey = document.getElementById("apiKey").value.trim();
+        const msgEl = document.getElementById("statusMsg");
+        const btn = document.getElementById("btnLoad");
+        if (!apiKey) {
+          msgEl.className = "msg";
+          msgEl.textContent =
+            "Vui lòng nhập FormAdminKey trước khi tải dữ liệu.";
+          return;
+        }
+        btn.disabled = true;
+        msgEl.className = "msg ok";
+        msgEl.textContent = "Đang tải dữ liệu từ DynamoDB qua API Gateway...";
+
+        try {
+          const res = await fetch(
+            BASE_API + "/submissions?" + getQueryParams(),
+            {
+              method: "GET",
+              headers: { "x-api-key": apiKey },
+            },
+          );
+          const data = await res.json();
+          if (!res.ok) {
+            throw new Error(
+              "HTTP " +
+                res.status +
+                ": " +
+                (data.message || "Không thể truy cập"),
+            );
+          }
+
+          document.getElementById("statTotal").textContent = data.summary.total;
+          document.getElementById("statValid").textContent = data.summary.valid;
+          document.getElementById("statSpam").textContent = data.summary.spam;
+
+          const tbody = document.getElementById("tableBody");
+          if (!data.items || data.items.length === 0) {
+            tbody.innerHTML =
+              '<tr><td colspan="8" style="text-align:center;color:#6b7280;">Không có dữ liệu phù hợp bộ lọc.</td></tr>';
+          } else {
+            tbody.innerHTML = data.items
+              .map((it) => {
+                const st = (it.status || "").toLowerCase();
+                const badge = st === "valid" ? "badge valid" : "badge spam";
+                return (
+                  "<tr>" +
+                  "<td>" +
+                  escapeHtml(it.createdAt) +
+                  "</td>" +
+                  "<td><code>" +
+                  escapeHtml(it.formId) +
+                  "</code></td>" +
+                  "<td>" +
+                  escapeHtml(it.name) +
+                  "</td>" +
+                  "<td>" +
+                  escapeHtml(it.email) +
+                  "</td>" +
+                  "<td>" +
+                  escapeHtml(it.message) +
+                  "</td>" +
+                  "<td><span class='" +
+                  badge +
+                  "'>" +
+                  escapeHtml(it.status) +
+                  "</span></td>" +
+                  "<td><code>" +
+                  escapeHtml(it.reason) +
+                  "</code></td>" +
+                  "<td>" +
+                  escapeHtml(it.score) +
+                  "</td>" +
+                  "</tr>"
+                );
+              })
+              .join("");
+          }
+          msgEl.className = "msg ok";
+          msgEl.textContent =
+            "Đã tải thành công " + data.items.length + " bản ghi.";
+        } catch (err) {
+          msgEl.className = "msg";
+          msgEl.textContent = "Lỗi: " + err.message;
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      async function exportCsv() {
+        const apiKey = document.getElementById("apiKey").value.trim();
+        const msgEl = document.getElementById("statusMsg");
+        if (!apiKey) {
+          msgEl.className = "msg";
+          msgEl.textContent = "Vui lòng nhập FormAdminKey trước khi xuất CSV.";
+          return;
+        }
+        msgEl.className = "msg ok";
+        msgEl.textContent = "Đang tạo file CSV...";
+        try {
+          const res = await fetch(BASE_API + "/export?" + getQueryParams(), {
+            method: "GET",
+            headers: { "x-api-key": apiKey },
+          });
+          if (!res.ok) {
+            throw new Error("HTTP " + res.status + " khi gọi /admin/export");
+          }
+          const blob = await res.blob();
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "serverless_form_submissions.csv";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          msgEl.className = "msg ok";
+          msgEl.textContent =
+            "Đã xuất và tải xuống file serverless_form_submissions.csv thành công!";
+        } catch (err) {
+          msgEl.className = "msg";
+          msgEl.textContent = "Lỗi xuất CSV: " + err.message;
+        }
+      }
+    </script>
+  </body>
+</html>
