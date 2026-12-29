@@ -1,0 +1,42 @@
+{
+    "items": [
+        {
+            "id": "7uhotl",
+            "name": "FormAdminUsagePlan",
+            "apiStages": [
+                {
+                    "apiId": "34aezojqp3",
+                    "stage": "prod"
+                }
+            ],
+            "throttle": {
+                "burstLimit": 10,
+                "rateLimit": 5.0
+            },
+            "quota": {
+                "limit": 500,
+                "offset": 0,
+                "period": "DAY"
+            }
+        },
+        {
+            "id": "y90lmf",
+            "name": "FormPublicUsagePlan",
+            "apiStages": [
+                {
+                    "apiId": "34aezojqp3",
+                    "stage": "prod"
+                }
+            ],
+            "throttle": {
+                "burstLimit": 10,
+                "rateLimit": 5.0
+            },
+            "quota": {
+                "limit": 1000,
+                "offset": 0,
+                "period": "DAY"
+            }
+        }
+    ]
+}

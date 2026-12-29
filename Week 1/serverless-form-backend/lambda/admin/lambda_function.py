@@ -1,4 +1,6 @@
-﻿import csv
+﻿# [AI-ASSISTED: Google Gemini - Gemini Pro] Khung xu ly GET /admin/submissions (scan/loc DynamoDB) va xuat CSV (/admin/export)
+# [STUDENT-EDITED: Huynh Trieu Phu - 24110046] Chinh sua ten bien moi truong SUBMISSIONS_TABLE, cau hinh CORS headers va kiem thu 3/3 unit test.
+import csv
 import io
 import json
 import os

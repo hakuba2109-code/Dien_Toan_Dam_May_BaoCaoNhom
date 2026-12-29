@@ -1,0 +1,37 @@
+{
+    "MetricAlarms": [
+        {
+            "AlarmName": "ServerlessForm-SubmitErrors-Alarm",
+            "AlarmArn": "arn:aws:cloudwatch:us-east-1:851725506606:alarm:ServerlessForm-SubmitErrors-Alarm",
+            "AlarmConfigurationUpdatedTimestamp": "2026-12-21T14:06:17.211000+00:00",
+            "ActionsEnabled": true,
+            "OKActions": [],
+            "AlarmActions": [
+                "arn:aws:sns:us-east-1:851725506606:FormNotificationTopic"
+            ],
+            "InsufficientDataActions": [],
+            "StateValue": "INSUFFICIENT_DATA",
+            "StateReason": "Insufficient Data: 1 datapoint was unknown.",
+            "StateReasonData": "{\"version\":\"1.0\",\"queryDate\":\"2026-12-21T14:28:16.391+0000\",\"statistic\":\"Sum\",\"period\":300,\"recentDatapoints\":[],\"threshold\":1.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-12-21T14:23:00.000+0000\"}]}",
+            "StateUpdatedTimestamp": "2026-12-21T14:28:16.392000+00:00",
+            "MetricName": "Errors",
+            "Namespace": "AWS/Lambda",
+            "Statistic": "Sum",
+            "Dimensions": [
+                {
+                    "Name": "FunctionName",
+                    "Value": "FormSubmitFunction"
+                }
+            ],
+            "Period": 300,
+            "EvaluationPeriods": 1,
+            "DatapointsToAlarm": 1,
+            "Threshold": 1.0,
+            "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+            "TreatMissingData": "missing",
+            "StateTransitionedTimestamp": "2026-12-21T14:28:16.392000+00:00"
+        }
+    ],
+    "CompositeAlarms": [],
+    "LogAlarms": []
+}
