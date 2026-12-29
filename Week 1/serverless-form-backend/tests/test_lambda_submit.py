@@ -5,8 +5,13 @@ import time
 import unittest
 from unittest.mock import MagicMock
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "lambda", "submit")))
-import lambda_function
+import importlib.util
+
+SUBMIT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "lambda", "submit"))
+sys.path.insert(0, SUBMIT_DIR)
+_spec = importlib.util.spec_from_file_location("submit_lambda_function", os.path.join(SUBMIT_DIR, "lambda_function.py"))
+lambda_function = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(lambda_function)
 
 
 class TestLambdaSubmit(unittest.TestCase):

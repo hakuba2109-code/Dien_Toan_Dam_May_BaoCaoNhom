@@ -5,8 +5,13 @@ import unittest
 from decimal import Decimal
 from unittest.mock import MagicMock
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "lambda", "admin")))
-import lambda_function
+import importlib.util
+
+ADMIN_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "lambda", "admin"))
+sys.path.insert(0, ADMIN_DIR)
+_spec = importlib.util.spec_from_file_location("admin_lambda_function", os.path.join(ADMIN_DIR, "lambda_function.py"))
+lambda_function = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(lambda_function)
 
 
 class TestLambdaAdmin(unittest.TestCase):

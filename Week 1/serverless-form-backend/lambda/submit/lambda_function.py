@@ -50,7 +50,7 @@ def extract_source_ip(event: dict) -> str:
     return "127.0.0.1"
 
 
-def lambda_handler(event, context, sub_table=None, rate_table=None, sns_client=None):
+def lambda_handler(event, context, rate_table=None, sub_table=None, sns_client=None):
     # Xử lý preflight CORS
     http_method = event.get("httpMethod") or event.get("requestContext", {}).get("http", {}).get("method", "POST")
     if http_method == "OPTIONS":
