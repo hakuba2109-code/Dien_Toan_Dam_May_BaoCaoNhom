@@ -1,0 +1,7 @@
+﻿=== BAO CAO KIEM THU END-TO-END (E2E) - 2026-12-29 20:10:25 ===
+Form ID test: e2e-week4-201025
+
+[TEST 1 - VALID] -> HTTP 200 | {"status": "accepted", "submissionId": "5f2d51fe", "message": "Gá»­i biá»u máº«u thÃ nh cÃ´ng!"}
+[TEST 2 - HONEYPOT] -> HTTP 400 | {"status": "blocked", "reason": "honeypot", "score": 100, "submissionId": "9b3a7c3d", "message": "Yêu cầu bị từ chối bởi bộ lọc chống spam."}
+[TEST 3 - TIME_TRAP] -> HTTP 200 | {"status": "accepted", "submissionId": "4aac6d83", "message": "Gá»­i biá»u máº«u thÃ nh cÃ´ng!"}
+[TEST 4 - ADMIN GET] -> HTTP 403 | {"message":"Forbidden"}
